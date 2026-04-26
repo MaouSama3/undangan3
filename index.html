@@ -1,0 +1,3349 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ardi & Putri — Wedding Invitation</title>
+
+    <!-- ============================================
+         CDN DEPENDENCIES
+         ============================================ -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ============================================
+         TAILWIND CONFIG
+         ============================================ -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                50: "#fdf8e8",
+                100: "#f9edc5",
+                200: "#f2d98a",
+                300: "#e9c34f",
+                400: "#d4a832",
+                500: "#c9a84c",
+                600: "#b8892a",
+                700: "#966a22",
+                800: "#7a5521",
+                900: "#66451e",
+              },
+              cream: "#f5f0e8",
+              "dark-bg": "#0a0a0a",
+              "dark-card": "#141414",
+              "dark-border": "#1e1e1e",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "Georgia", "serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
+              display: ["Cormorant Garamond", "Georgia", "serif"],
+            },
+            animation: {
+              "fade-in": "fadeIn 1s ease-out forwards",
+              "fade-in-up": "fadeInUp 0.8s ease-out forwards",
+              "fade-in-down": "fadeInDown 0.8s ease-out forwards",
+              "slide-in-left": "slideInLeft 0.8s ease-out forwards",
+              "slide-in-right": "slideInRight 0.8s ease-out forwards",
+              "scale-in": "scaleIn 0.6s ease-out forwards",
+              float: "float 6s ease-in-out infinite",
+              "pulse-gold": "pulseGold 3s ease-in-out infinite",
+              shimmer: "shimmer 2s ease-in-out infinite",
+              "spin-slow": "spin 8s linear infinite",
+              typewriter: "typewriter 2s steps(30) 1s forwards",
+              blink: "blink 0.7s step-end infinite",
+              "envelope-open": "envelopeOpen 1.2s ease-out forwards",
+              "gate-open-left": "gateOpenLeft 1.5s ease-in-out forwards",
+              "gate-open-right": "gateOpenRight 1.5s ease-in-out forwards",
+              ripple: "ripple 0.6s ease-out",
+              "particle-float": "particleFloat 10s ease-in-out infinite",
+              glow: "glow 2s ease-in-out infinite alternate",
+              "count-pulse": "countPulse 1s ease-in-out infinite",
+            },
+            keyframes: {
+              fadeIn: { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(40px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              fadeInDown: {
+                "0%": { opacity: "0", transform: "translateY(-40px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              slideInLeft: {
+                "0%": { opacity: "0", transform: "translateX(-60px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              slideInRight: {
+                "0%": { opacity: "0", transform: "translateX(60px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              scaleIn: {
+                "0%": { opacity: "0", transform: "scale(0.8)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+              pulseGold: {
+                "0%, 100%": { boxShadow: "0 0 20px rgba(201, 168, 76, 0.3)" },
+                "50%": { boxShadow: "0 0 40px rgba(201, 168, 76, 0.6)" },
+              },
+              shimmer: {
+                "0%": { backgroundPosition: "-200% 0" },
+                "100%": { backgroundPosition: "200% 0" },
+              },
+              blink: { "0%, 100%": { opacity: "1" }, "50%": { opacity: "0" } },
+              envelopeOpen: {
+                "0%": { transform: "rotateX(0deg)" },
+                "100%": { transform: "rotateX(-180deg)" },
+              },
+              gateOpenLeft: {
+                "0%": { transform: "translateX(0)" },
+                "100%": { transform: "translateX(-100%)" },
+              },
+              gateOpenRight: {
+                "0%": { transform: "translateX(0)" },
+                "100%": { transform: "translateX(100%)" },
+              },
+              ripple: {
+                "0%": { transform: "scale(0)", opacity: "0.6" },
+                "100%": { transform: "scale(4)", opacity: "0" },
+              },
+              particleFloat: {
+                "0%, 100%": {
+                  transform: "translateY(0) translateX(0)",
+                  opacity: "0",
+                },
+                "10%": { opacity: "1" },
+                "90%": { opacity: "1" },
+                "50%": { transform: "translateY(-100px) translateX(50px)" },
+              },
+              glow: {
+                "0%": { textShadow: "0 0 10px rgba(201, 168, 76, 0.3)" },
+                "100%": {
+                  textShadow:
+                    "0 0 30px rgba(201, 168, 76, 0.6), 0 0 60px rgba(201, 168, 76, 0.3)",
+                },
+              },
+              countPulse: {
+                "0%, 100%": { transform: "scale(1)" },
+                "50%": { transform: "scale(1.05)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- ============================================
+         CUSTOM CSS
+         ============================================ -->
+    <style>
+      /* ========================================
+           BASE & RESET
+           ======================================== */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Hide scrollbar but keep functionality */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(201, 168, 76, 0.3);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(201, 168, 76, 0.5);
+      }
+
+      /* ========================================
+           CUSTOM CURSOR (Desktop Only)
+           ======================================== */
+      .custom-cursor {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(201, 168, 76, 0.8);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease,
+          width 0.15s ease,
+          height 0.15s ease;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: difference;
+      }
+
+      .custom-cursor-dot {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        background: #c9a84c;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.08s ease;
+      }
+
+      .custom-cursor.hover {
+        width: 40px;
+        height: 40px;
+        background: rgba(201, 168, 76, 0.1);
+        border-color: rgba(201, 168, 76, 1);
+      }
+
+      @media (max-width: 768px) {
+        .custom-cursor,
+        .custom-cursor-dot {
+          display: none !important;
+        }
+      }
+
+      /* ========================================
+           OPENING GATE ANIMATION
+           ======================================== */
+      .gate-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10000;
+        display: flex;
+        pointer-events: all;
+      }
+
+      .gate-left {
+        flex: 1;
+        background: linear-gradient(
+          135deg,
+          #0a0a0a 0%,
+          #141414 50%,
+          #0a0a0a 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gate-right {
+        flex: 1;
+        background: linear-gradient(
+          225deg,
+          #0a0a0a 0%,
+          #141414 50%,
+          #0a0a0a 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gate-left::after,
+      .gate-right::after {
+        content: "";
+        position: absolute;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(201, 168, 76, 0.3),
+          transparent
+        );
+      }
+
+      .gate-left::after {
+        right: 0;
+      }
+      .gate-right::after {
+        left: 0;
+      }
+
+      .gate-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10001;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .gate-opened .gate-left {
+        animation: gateOpenLeft 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      }
+      .gate-opened .gate-right {
+        animation: gateOpenRight 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      }
+      .gate-opened .gate-content {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        pointer-events: none;
+      }
+      .gate-opened {
+        pointer-events: none;
+      }
+
+      @keyframes gateOpenLeft {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      @keyframes gateOpenRight {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      /* ========================================
+           GLASSMORPHISM
+           ======================================== */
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .glass-light {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .dark .glass-light {
+        background: rgba(20, 20, 20, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* ========================================
+           GOLD GRADIENT TEXT
+           ======================================== */
+      .text-gold-gradient {
+        background: linear-gradient(
+          135deg,
+          #f9edc5,
+          #c9a84c,
+          #f2d98a,
+          #c9a84c,
+          #f9edc5
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 4s ease-in-out infinite;
+      }
+
+      /* ========================================
+           PARTICLES CANVAS
+           ======================================== */
+      #particles-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* ========================================
+           HERO SECTION
+           ======================================== */
+      .hero-bg {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .hero-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(201, 168, 76, 0.08) 0%,
+          transparent 70%
+        );
+        z-index: 1;
+      }
+
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 10, 10, 0.3) 0%,
+          rgba(10, 10, 10, 0.8) 100%
+        );
+        z-index: 2;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+      }
+
+      /* ========================================
+           COUNTDOWN
+           ======================================== */
+      .countdown-item {
+        position: relative;
+      }
+
+      .countdown-item::after {
+        content: ":";
+        position: absolute;
+        right: -1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2rem;
+        color: rgba(201, 168, 76, 0.5);
+      }
+
+      .countdown-item:last-child::after {
+        display: none;
+      }
+
+      /* ========================================
+           RIPPLE BUTTON EFFECT
+           ======================================== */
+      .btn-ripple {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-ripple .ripple-effect {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(201, 168, 76, 0.4);
+        animation: ripple 0.6s ease-out;
+        pointer-events: none;
+      }
+
+      /* ========================================
+           SCROLL REVEAL ANIMATIONS
+           ======================================== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+          transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-60px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal-left.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(60px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal-right.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.85);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal-scale.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Velocity-based intensity modifier */
+      .reveal.velocity-high {
+        transition-duration: 0.3s !important;
+      }
+
+      .reveal.velocity-medium {
+        transition-duration: 0.6s !important;
+      }
+
+      /* ========================================
+           TIMELINE
+           ======================================== */
+      .timeline-line {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(201, 168, 76, 0.4),
+          transparent
+        );
+        transform: translateX(-50%);
+      }
+
+      .timeline-dot {
+        width: 16px;
+        height: 16px;
+        background: linear-gradient(135deg, #c9a84c, #f2d98a);
+        border-radius: 50%;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+        z-index: 2;
+      }
+
+      .timeline-dot::before {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border: 2px solid rgba(201, 168, 76, 0.3);
+        border-radius: 50%;
+        animation: pulseGold 3s ease-in-out infinite;
+      }
+
+      @media (max-width: 768px) {
+        .timeline-line {
+          left: 20px;
+        }
+        .timeline-dot {
+          left: 20px;
+        }
+      }
+
+      /* ========================================
+           HORIZONTAL GALLERY SCROLL
+           ======================================== */
+      .gallery-scroll {
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 2rem 1rem;
+        scrollbar-width: none;
+      }
+
+      .gallery-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .gallery-item {
+        scroll-snap-align: center;
+        flex-shrink: 0;
+        width: 300px;
+        height: 400px;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.03);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+      /* ========================================
+           ENVELOPE ANIMATION
+           ======================================== */
+      .envelope-container {
+        perspective: 1000px;
+        cursor: pointer;
+      }
+
+      .envelope {
+        width: 280px;
+        height: 180px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s ease;
+      }
+
+      .envelope.opened {
+        transform: rotateX(-20deg);
+      }
+
+      .envelope-body {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(145deg, #2a1f0e, #1a1208);
+        border-radius: 8px;
+        position: relative;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(201, 168, 76, 0.2);
+      }
+
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: linear-gradient(145deg, #3a2f1e, #2a1f0e);
+        clip-path: polygon(0 0, 50% 100%, 100% 0);
+        transform-origin: top center;
+        transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        z-index: 2;
+        border: 1px solid rgba(201, 168, 76, 0.15);
+      }
+
+      .envelope.opened .envelope-flap {
+        transform: rotateX(180deg);
+      }
+
+      .envelope-letter {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 70%;
+        background: linear-gradient(135deg, #f5f0e8, #fff);
+        border-radius: 4px;
+        transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+
+      .envelope.opened .envelope-letter {
+        transform: translateX(-50%) translateY(-120%);
+      }
+
+      .envelope-seal {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #c9a84c, #f2d98a);
+        border-radius: 50%;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(201, 168, 76, 0.4);
+      }
+
+      /* ========================================
+           MUSIC CONTROL FLOATING
+           ======================================== */
+      .music-control {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .music-control:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 30px rgba(201, 168, 76, 0.3);
+      }
+
+      .music-bars {
+        display: flex;
+        gap: 3px;
+        align-items: flex-end;
+        height: 20px;
+      }
+
+      .music-bar {
+        width: 3px;
+        background: #c9a84c;
+        border-radius: 2px;
+        transition: height 0.3s ease;
+      }
+
+      .music-playing .music-bar {
+        animation: musicBar 0.8s ease-in-out infinite alternate;
+      }
+
+      .music-bar:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .music-bar:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .music-bar:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      .music-bar:nth-child(4) {
+        animation-delay: 0.1s;
+      }
+
+      @keyframes musicBar {
+        0% {
+          height: 4px;
+        }
+        100% {
+          height: 20px;
+        }
+      }
+
+      /* ========================================
+           DARK / LIGHT MODE TRANSITION
+           ======================================== */
+      .theme-transition {
+        transition:
+          background-color 0.6s ease,
+          color 0.6s ease,
+          border-color 0.6s ease;
+      }
+
+      /* ========================================
+           THEME TOGGLE
+           ======================================== */
+      .theme-toggle {
+        position: fixed;
+        bottom: 2rem;
+        left: 2rem;
+        z-index: 9999;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.1) rotate(15deg);
+      }
+
+      /* ========================================
+           VALIDATION TOAST
+           ======================================== */
+      .toast {
+        position: fixed;
+        top: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(-100px);
+        z-index: 99999;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        backdrop-filter: blur(20px);
+      }
+
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .toast-success {
+        background: rgba(34, 197, 94, 0.15);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #22c55e;
+      }
+
+      .toast-error {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #ef4444;
+      }
+
+      /* ========================================
+           SECTION DIVIDER
+           ======================================== */
+      .section-divider {
+        width: 80px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(201, 168, 76, 0.5),
+          transparent
+        );
+        margin: 0 auto;
+      }
+
+      .section-divider-wide {
+        width: 120px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(201, 168, 76, 0.5),
+          transparent
+        );
+        margin: 0 auto;
+      }
+
+      /* ========================================
+           PARALLAX
+           ======================================== */
+      .parallax-bg {
+        will-change: transform;
+        transition: transform 0.1s linear;
+      }
+
+      /* ========================================
+           INPUT STYLES
+           ======================================== */
+      .input-premium {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 0.875rem 1.25rem;
+        color: inherit;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        outline: none;
+        width: 100%;
+      }
+
+      .input-premium:focus {
+        border-color: rgba(201, 168, 76, 0.5);
+        box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      html:not(.dark) .glass {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      html:not(.dark) .text-white {
+        color: #1a1a1a !important;
+      }
+
+      html:not(.dark) .text-white\/60 {
+        color: rgba(26, 26, 26, 0.6) !important;
+      }
+
+      html:not(.dark) .text-white\/50 {
+        color: rgba(26, 26, 26, 0.5) !important;
+      }
+
+      html:not(.dark) .text-white\/40 {
+        color: rgba(26, 26, 26, 0.4) !important;
+      }
+
+      html:not(.dark) .text-white\/30 {
+        color: rgba(26, 26, 26, 0.3) !important;
+      }
+
+      html:not(.dark) .text-gold-400\/60 {
+        color: rgba(184, 137, 42, 0.8) !important;
+      }
+
+      html:not(.dark) .text-gold-400 {
+        color: #b8892a !important;
+      }
+
+      .light .input-premium,
+      html:not(.dark) .input-premium {
+        background: rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        color: #1a1a1a;
+      }
+
+      html:not(.dark) .input-premium::placeholder {
+        color: rgba(26, 26, 26, 0.4);
+      }
+
+     /* ========================================
+    RADIO BUTTON CUSTOM
+    ======================================== */
+    .radio-custom {
+    display: none;
+    }
+
+    .radio-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;       /* ← Cegah text turun baris */
+    overflow: hidden;           /* ← Cegah overflow */
+    }
+
+    html:not(.dark) .radio-label {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.5);
+    }
+
+    .radio-label:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+    }
+
+    .radio-custom:checked + .radio-label {
+    border-color: rgba(201, 168, 76, 0.5);
+    background: rgba(201, 168, 76, 0.1);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+    }
+
+    html:not(.dark) .radio-custom:checked + .radio-label {
+    background: rgba(201, 168, 76, 0.15);
+    }
+
+    .radio-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;             /* ← Dot tidak mengecil */
+    }
+
+    html:not(.dark) .radio-dot {
+    border-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .radio-custom:checked + .radio-label .radio-dot {
+    border-color: #c9a84c;
+    }
+
+    .radio-custom:checked + .radio-label .radio-dot::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: #c9a84c;
+    border-radius: 50%;
+    animation: scaleIn 0.3s ease;
+    }
+
+    .radio-label span:last-child {
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;        /* ← Text tidak turun baris */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    }
+
+    html:not(.dark) .radio-label span:last-child {
+    color: #1a1a1a;
+    }
+
+    /* Mobile: pastikan grid 2 kolom sama rata */
+    @media (max-width: 768px) {
+    .radio-label {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .radio-label span:last-child {
+        font-size: 0.8rem;
+    }
+
+    .radio-dot {
+        width: 18px;
+        height: 18px;
+    }
+    }
+
+      /* ========================================
+           GUEST MESSAGE CARD
+           ======================================== */
+      .guest-card {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      /* ========================================
+           VELOCITY INDICATOR (Debug)
+           ======================================== */
+      #velocity-indicator {
+        position: fixed;
+        bottom: 5rem;
+        left: 2rem;
+        z-index: 9998;
+        font-size: 0.7rem;
+        color: rgba(201, 168, 76, 0.5);
+        font-family: "Inter", monospace;
+      }
+
+      @media (max-width: 768px) {
+        #velocity-indicator {
+          display: none;
+        }
+      }
+
+      /* ========================================
+           LOADING SCREEN
+           ======================================== */
+      .loading-screen {
+        position: fixed;
+        inset: 0;
+        background: #0a0a0a;
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 1.5rem;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+
+      .loading-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 2px solid rgba(201, 168, 76, 0.1);
+        border-top-color: #c9a84c;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ========================================
+           MISC
+           ======================================== */
+      .ornament {
+        width: 200px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(201, 168, 76, 0.4),
+          transparent
+        );
+        position: relative;
+      }
+
+      .ornament::before {
+        content: "◆";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: rgba(201, 168, 76, 0.6);
+        font-size: 0.6rem;
+      }
+
+      .text-shadow-gold {
+        text-shadow: 0 0 40px rgba(201, 168, 76, 0.3);
+      }
+
+      .bg-gradient-radial {
+        background: radial-gradient(
+          ellipse at center,
+          var(--tw-gradient-stops)
+        );
+      }
+
+      /* Smooth section transitions */
+      section {
+        position: relative;
+      }
+
+      /* Decorative corner elements */
+      .corner-decor {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border-color: rgba(201, 168, 76, 0.15);
+        border-style: solid;
+      }
+
+      .corner-tl {
+        top: 1rem;
+        left: 1rem;
+        border-width: 1px 0 0 1px;
+      }
+      .corner-tr {
+        top: 1rem;
+        right: 1rem;
+        border-width: 1px 1px 0 0;
+      }
+      .corner-bl {
+        bottom: 1rem;
+        left: 1rem;
+        border-width: 0 0 1px 1px;
+      }
+      .corner-br {
+        bottom: 1rem;
+        right: 1rem;
+        border-width: 0 1px 1px 0;
+      }
+    </style>
+  </head>
+
+  <body
+    class="dark:bg-dark-bg dark:text-white bg-cream text-gray-900 theme-transition"
+  >
+    <!-- ============================================
+         LOADING SCREEN
+         ============================================ -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-spinner"></div>
+      <p class="font-display text-gold-gradient text-lg tracking-widest">
+        Loading...
+      </p>
+    </div>
+
+    <!-- ============================================
+         CUSTOM CURSOR
+         ============================================ -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="custom-cursor-dot" class="custom-cursor-dot"></div>
+
+    <!-- ============================================
+         PARTICLES CANVAS
+         ============================================ -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ============================================
+         TOAST NOTIFICATION
+         ============================================ -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ============================================
+         OPENING GATE
+         ============================================ -->
+    <div id="gate-overlay" class="gate-overlay">
+      <div class="gate-left">
+        <div class="absolute inset-0 opacity-10">
+          <div
+            class="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-gold-500 blur-3xl"
+          ></div>
+        </div>
+      </div>
+      <div class="gate-right">
+        <div class="absolute inset-0 opacity-10">
+          <div
+            class="absolute bottom-1/4 right-1/4 w-32 h-32 rounded-full bg-gold-500 blur-3xl"
+          ></div>
+        </div>
+      </div>
+      <div class="gate-content">
+        <div
+          class="font-display text-gold-gradient text-2xl md:text-4xl tracking-[0.3em] uppercase mb-4"
+        >
+          Wedding Invitation
+        </div>
+        <div class="section-divider-wide mb-6"></div>
+        <p class="font-sans text-white/50 text-sm tracking-wider">
+          Tap to Open
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================
+         MAIN CONTENT (Hidden until gate opens)
+         ============================================ -->
+    <main id="main-content" style="opacity: 0; transition: opacity 0.8s ease">
+      <!-- ========================================
+             MUSIC CONTROL (Floating)
+             ======================================== -->
+      <div
+        id="music-control"
+        class="music-control glass cursor-pointer"
+        onclick="toggleMusic()"
+      >
+        <div class="music-bars" id="music-bars">
+          <div class="music-bar" style="height: 8px"></div>
+          <div class="music-bar" style="height: 14px"></div>
+          <div class="music-bar" style="height: 6px"></div>
+          <div class="music-bar" style="height: 12px"></div>
+        </div>
+      </div>
+
+      <!-- ========================================
+             THEME TOGGLE (Floating)
+             ======================================== -->
+      <div
+        id="theme-toggle"
+        class="theme-toggle glass cursor-pointer"
+        onclick="toggleTheme()"
+      >
+        <svg
+          id="theme-icon"
+          class="w-5 h-5 text-gold-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            id="theme-icon-path"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          />
+        </svg>
+      </div>
+
+      <!-- ========================================
+             VELOCITY INDICATOR
+             ======================================== -->
+      <div id="velocity-indicator">Velocity: 0</div>
+
+      <!-- ========================================
+             HERO SECTION
+             ======================================== -->
+      <section id="hero" class="hero-bg">
+        <!-- Background Image (Cinematic) -->
+        <div class="absolute inset-0 parallax-bg">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80"
+            alt="Wedding Background"
+            class="w-full h-full object-cover"
+            style="filter: brightness(0.4) saturate(0.8)"
+          />
+        </div>
+
+        <!-- Gradient Overlay -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-dark-bg z-[2]"
+        ></div>
+
+        <!-- Hero Content -->
+        <div class="hero-content px-4">
+          <!-- Ornament Top -->
+          <div class="ornament mx-auto mb-8 reveal" data-reveal></div>
+
+          <!-- Subtitle -->
+          <p
+            class="font-sans text-gold-400/70 text-xs md:text-sm tracking-[0.4em] uppercase mb-6 reveal"
+            data-reveal
+          >
+            The Wedding Of
+          </p>
+
+          <!-- Couple Names -->
+          <h1
+            class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-2 reveal"
+            data-reveal
+          >
+            <span class="text-gold-gradient">Ardi</span>
+          </h1>
+          <p
+            class="font-display text-gold-400/60 text-3xl md:text-5xl italic mb-2 reveal"
+            data-reveal
+            style="transition-delay: 0.15s"
+          >
+            &
+          </p>
+          <h1
+            class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-8 reveal"
+            data-reveal
+            style="transition-delay: 0.3s"
+          >
+            <span class="text-gold-gradient">Putri</span>
+          </h1>
+
+          <!-- Date -->
+          <p
+            class="font-sans text-white/60 text-sm md:text-base tracking-[0.3em] uppercase mb-10 reveal"
+            data-reveal
+            style="transition-delay: 0.45s"
+          >
+            Sabtu, 15 Maret 2025
+          </p>
+
+          <!-- Countdown -->
+          <div
+            id="countdown"
+            class="flex items-center justify-center gap-4 md:gap-8 mb-12 reveal"
+            data-reveal
+            style="transition-delay: 0.6s"
+          >
+            <div class="countdown-item text-center">
+              <div
+                id="countdown-days"
+                class="font-serif text-3xl md:text-5xl text-gold-400 animate-count-pulse"
+              >
+                00
+              </div>
+              <div
+                class="text-white/40 text-[10px] md:text-xs tracking-widest uppercase mt-1"
+              >
+                Hari
+              </div>
+            </div>
+            <div class="countdown-item text-center">
+              <div
+                id="countdown-hours"
+                class="font-serif text-3xl md:text-5xl text-gold-400 animate-count-pulse"
+              >
+                00
+              </div>
+              <div
+                class="text-white/40 text-[10px] md:text-xs tracking-widest uppercase mt-1"
+              >
+                Jam
+              </div>
+            </div>
+            <div class="countdown-item text-center">
+              <div
+                id="countdown-minutes"
+                class="font-serif text-3xl md:text-5xl text-gold-400 animate-count-pulse"
+              >
+                00
+              </div>
+              <div
+                class="text-white/40 text-[10px] md:text-xs tracking-widest uppercase mt-1"
+              >
+                Menit
+              </div>
+            </div>
+            <div class="countdown-item text-center">
+              <div
+                id="countdown-seconds"
+                class="font-serif text-3xl md:text-5xl text-gold-400 animate-count-pulse"
+              >
+                00
+              </div>
+              <div
+                class="text-white/40 text-[10px] md:text-xs tracking-widest uppercase mt-1"
+              >
+                Detik
+              </div>
+            </div>
+          </div>
+
+          <!-- Open Invitation Button -->
+          <button
+            onclick="scrollToSection('invitation')"
+            class="btn-ripple group relative px-10 py-4 rounded-full overflow-hidden cursor-pointer"
+            style="transition-delay: 0.75s"
+            data-reveal
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-300 group-hover:from-gold-500 group-hover:to-gold-300"
+            ></div>
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(255, 255, 255, 0.2),
+                  transparent
+                );
+              "
+            ></div>
+            <span
+              class="relative font-sans text-sm tracking-[0.2em] uppercase text-dark-bg font-semibold"
+            >
+              Buka Undangan
+            </span>
+          </button>
+
+          <!-- Scroll Indicator -->
+          <div
+            class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float z-10"
+          >
+            <svg
+              class="w-6 h-6 text-gold-400/50"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             GUEST NAME SECTION (URL Parameter)
+             ======================================== -->
+      <section id="invitation" class="relative py-24 md:py-32 px-4">
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="corner-decor corner-tl reveal" data-reveal></div>
+          <div class="corner-decor corner-tr reveal" data-reveal></div>
+          <div class="corner-decor corner-bl reveal" data-reveal></div>
+          <div class="corner-decor corner-br reveal" data-reveal></div>
+
+          <div class="glass rounded-3xl p-8 md:p-12 relative overflow-hidden">
+            <!-- Decorative glow -->
+            <div
+              class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-gold-500/5 rounded-full blur-3xl"
+            ></div>
+
+            <p
+              class="font-display text-gold-400/60 text-lg md:text-xl italic mb-4 reveal"
+              data-reveal
+            >
+              Assalamu'alaikum Wr. Wb.
+            </p>
+
+            <div class="section-divider mb-8 reveal" data-reveal></div>
+
+            <p
+              class="font-sans text-white/50 dark:text-white/50 text-white/50 text-sm md:text-base mb-2 reveal"
+              data-reveal
+            >
+              Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
+              Bapak/Ibu/Saudara/i:
+            </p>
+
+            <div class="my-8 reveal" data-reveal>
+              <div class="inline-block">
+                <p
+                  id="guest-name"
+                  class="font-serif text-2xl md:text-4xl text-gold-gradient font-semibold"
+                ></p>
+                <div
+                  class="h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent mt-2"
+                ></div>
+              </div>
+            </div>
+
+            <p
+              class="font-sans text-white/40 text-sm md:text-base reveal"
+              data-reveal
+            >
+              Untuk menghadiri acara pernikahan kami
+            </p>
+
+            <div class="section-divider mb-8 mt-8 reveal" data-reveal></div>
+
+            <p
+              class="font-display text-white/50 text-base md:text-lg italic reveal"
+              data-reveal
+            >
+              Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+              Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+            </p>
+
+            <p
+              class="font-display text-gold-400/60 text-lg mt-6 reveal"
+              data-reveal
+            >
+              Wassalamu'alaikum Wr. Wb.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             COUPLE SECTION
+             ======================================== -->
+      <section class="relative py-24 md:py-32 px-4">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-16">
+            <p
+              class="font-sans text-gold-400/60 text-xs tracking-[0.4em] uppercase mb-4 reveal"
+              data-reveal
+            >
+              Mempelai
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white reveal"
+              data-reveal
+            >
+              <span class="text-gold-gradient">Mempelai Pria & Wanita</span>
+            </h2>
+            <div class="section-divider mt-6 reveal" data-reveal></div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+            <!-- Groom -->
+            <div class="text-center reveal-left" data-reveal>
+              <div
+                class="relative w-48 h-48 md:w-56 md:h-56 mx-auto mb-6 rounded-full overflow-hidden group"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-br from-gold-400/20 to-transparent z-10 group-hover:opacity-0 transition-opacity duration-500"
+                ></div>
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+                  alt="Groom"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 rounded-full border-2 border-gold-400/20"
+                ></div>
+              </div>
+              <h3
+                class="font-serif text-2xl md:text-3xl text-gold-gradient mb-2"
+              >
+                Ardi Pratama
+              </h3>
+              <p class="font-sans text-white/40 text-sm mb-1">
+                Putra pertama dari
+              </p>
+              <p class="font-display text-white/60 text-lg italic">
+                Bapak Hendra & Ibu Sari
+              </p>
+            </div>
+
+            <!-- Bride -->
+            <div class="text-center reveal-right" data-reveal>
+              <div
+                class="relative w-48 h-48 md:w-56 md:h-56 mx-auto mb-6 rounded-full overflow-hidden group"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-br from-gold-400/20 to-transparent z-10 group-hover:opacity-0 transition-opacity duration-500"
+                ></div>
+                <img
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80"
+                  alt="Bride"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div
+                  class="absolute inset-0 rounded-full border-2 border-gold-400/20"
+                ></div>
+              </div>
+              <h3
+                class="font-serif text-2xl md:text-3xl text-gold-gradient mb-2"
+              >
+                Putri Amelia
+              </h3>
+              <p class="font-sans text-white/40 text-sm mb-1">
+                Putri kedua dari
+              </p>
+              <p class="font-display text-white/60 text-lg italic">
+                Bapak Bambang & Ibu Dewi
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             STORY / TIMELINE SECTION
+             ======================================== -->
+      <section class="relative py-24 md:py-32 px-4 overflow-hidden">
+        <!-- Background decoration -->
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold-500/3 rounded-full blur-3xl pointer-events-none"
+        ></div>
+
+        <div class="max-w-4xl mx-auto relative">
+          <div class="text-center mb-16">
+            <p
+              class="font-sans text-gold-400/60 text-xs tracking-[0.4em] uppercase mb-4 reveal"
+              data-reveal
+            >
+              Our Journey
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white reveal"
+              data-reveal
+            >
+              <span class="text-gold-gradient">Cerita Cinta Kami</span>
+            </h2>
+            <div class="section-divider mt-6 reveal" data-reveal></div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="relative">
+            <div class="timeline-line"></div>
+
+            <!-- Timeline Item 1 -->
+            <div class="relative flex items-center mb-16 md:mb-24">
+              <div
+                class="hidden md:block w-1/2 pr-8 text-right reveal-left"
+                data-reveal
+              >
+                <div
+                  class="glass rounded-2xl p-6 hover:border-gold-400/20 transition-all duration-500 hover:shadow-lg hover:shadow-gold-500/5 group"
+                >
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    Januari 2020
+                  </p>
+                  <h3
+                    class="font-serif text-xl text-white mb-2 group-hover:text-gold-300 transition-colors"
+                  >
+                    Pertama Bertemu
+                  </h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Kami pertama kali bertemu di sebuah acara seminar kampus.
+                    Senyuman pertama yang tak pernah terlupakan.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="timeline-dot"
+                style="top: 50%; transform: translate(-50%, -50%)"
+              ></div>
+              <div class="md:hidden pl-12 reveal" data-reveal>
+                <div class="glass rounded-2xl p-6">
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    Januari 2020
+                  </p>
+                  <h3 class="font-serif text-xl text-white mb-2">
+                    Pertama Bertemu
+                  </h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Kami pertama kali bertemu di sebuah acara seminar kampus.
+                  </p>
+                </div>
+              </div>
+              <div class="hidden md:block w-1/2 pl-8"></div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="relative flex items-center mb-16 md:mb-24">
+              <div class="hidden md:block w-1/2 pr-8"></div>
+              <div
+                class="timeline-dot"
+                style="top: 50%; transform: translate(-50%, -50%)"
+              ></div>
+              <div
+                class="hidden md:block w-1/2 pl-8 text-left reveal-right"
+                data-reveal
+              >
+                <div
+                  class="glass rounded-2xl p-6 hover:border-gold-400/20 transition-all duration-500 hover:shadow-lg hover:shadow-gold-500/5 group"
+                >
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    Juni 2021
+                  </p>
+                  <h3
+                    class="font-serif text-xl text-white mb-2 group-hover:text-gold-300 transition-colors"
+                  >
+                    Mulai Menjalin Hubungan
+                  </h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Setelah setahun saling mengenal, kami memutuskan untuk
+                    memulai hubungan yang lebih serius.
+                  </p>
+                </div>
+              </div>
+              <div class="md:hidden pl-12 reveal" data-reveal>
+                <div class="glass rounded-2xl p-6">
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    Juni 2021
+                  </p>
+                  <h3 class="font-serif text-xl text-white mb-2">
+                    Mulai Menjalin Hubungan
+                  </h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Setelah setahun saling mengenal, kami memutuskan untuk
+                    memulai hubungan yang lebih serius.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="relative flex items-center mb-16 md:mb-24">
+              <div
+                class="hidden md:block w-1/2 pr-8 text-right reveal-left"
+                data-reveal
+              >
+                <div
+                  class="glass rounded-2xl p-6 hover:border-gold-400/20 transition-all duration-500 hover:shadow-lg hover:shadow-gold-500/5 group"
+                >
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    Desember 2023
+                  </p>
+                  <h3
+                    class="font-serif text-xl text-white mb-2 group-hover:text-gold-300 transition-colors"
+                  >
+                    Lamaran
+                  </h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Dengan restu kedua orang tua, Ardi melamar Putri di depan
+                    keluarga besar. Hari yang penuh kebahagiaan.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="timeline-dot"
+                style="top: 50%; transform: translate(-50%, -50%)"
+              ></div>
+              <div class="md:hidden pl-12 reveal" data-reveal>
+                <div class="glass rounded-2xl p-6">
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    Desember 2023
+                  </p>
+                  <h3 class="font-serif text-xl text-white mb-2">Lamaran</h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Dengan restu kedua orang tua, Ardi melamar Putri.
+                  </p>
+                </div>
+              </div>
+              <div class="hidden md:block w-1/2 pl-8"></div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="relative flex items-center">
+              <div class="hidden md:block w-1/2 pr-8"></div>
+              <div
+                class="timeline-dot"
+                style="top: 50%; transform: translate(-50%, -50%)"
+              ></div>
+              <div
+                class="hidden md:block w-1/2 pl-8 text-left reveal-right"
+                data-reveal
+              >
+                <div
+                  class="glass rounded-2xl p-6 hover:border-gold-400/20 transition-all duration-500 hover:shadow-lg hover:shadow-gold-500/5 group"
+                  style="border-color: rgba(201, 168, 76, 0.2)"
+                >
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    15 Maret 2025
+                  </p>
+                  <h3 class="font-serif text-xl text-gold-gradient mb-2">
+                    Hari Pernikahan
+                  </h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Insya Allah, kami akan menikah dan memulai perjalanan baru
+                    bersama. Doakan kami!
+                  </p>
+                </div>
+              </div>
+              <div class="md:hidden pl-12 reveal" data-reveal>
+                <div
+                  class="glass rounded-2xl p-6"
+                  style="border-color: rgba(201, 168, 76, 0.2)"
+                >
+                  <p
+                    class="font-sans text-gold-400 text-xs tracking-wider mb-2"
+                  >
+                    15 Maret 2025
+                  </p>
+                  <h3 class="font-serif text-xl text-gold-gradient mb-2">
+                    Hari Pernikahan
+                  </h3>
+                  <p class="font-sans text-white/40 text-sm leading-relaxed">
+                    Insya Allah, kami akan menikah dan memulai perjalanan baru
+                    bersama.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             EVENT DETAILS
+             ======================================== -->
+      <section class="relative py-24 md:py-32 px-4">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-16">
+            <p
+              class="font-sans text-gold-400/60 text-xs tracking-[0.4em] uppercase mb-4 reveal"
+              data-reveal
+            >
+              Save The Date
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white reveal"
+              data-reveal
+            >
+              <span class="text-gold-gradient">Detail Acara</span>
+            </h2>
+            <div class="section-divider mt-6 reveal" data-reveal></div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Akad Nikah -->
+            <div
+              class="glass rounded-3xl p-8 md:p-10 relative overflow-hidden group hover:border-gold-400/20 transition-all duration-500 reveal-left"
+              data-reveal
+            >
+              <div
+                class="absolute top-0 right-0 w-32 h-32 bg-gold-500/5 rounded-full blur-3xl group-hover:bg-gold-500/10 transition-all duration-500"
+              ></div>
+
+              <!-- Icon -->
+              <div
+                class="w-14 h-14 rounded-2xl bg-gold-400/10 flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-7 h-7 text-gold-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  />
+                </svg>
+              </div>
+
+              <h3 class="font-serif text-2xl text-gold-gradient mb-4">
+                Akad Nikah
+              </h3>
+
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-gold-400/60 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  <p class="font-sans text-white/60 text-sm">
+                    Sabtu, 15 Maret 2025
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-gold-400/60 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <p class="font-sans text-white/60 text-sm">
+                    08:00 — 10:00 WIB
+                  </p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg
+                    class="w-5 h-5 text-gold-400/60 flex-shrink-0 mt-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  <p class="font-sans text-white/60 text-sm">
+                    Masjid Agung Al-Barkah<br /><span
+                      class="text-white/30 text-xs"
+                      >Jl. Alun-Alun Utara, Bekasi</span
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="https://maps.google.com/?q=Masjid+Agung+Al-Barkah+Bekasi"
+                target="_blank"
+                class="btn-ripple inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full text-sm font-medium text-dark-bg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 transition-all duration-300 cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                </svg>
+                Lihat di Maps
+              </a>
+            </div>
+
+            <!-- Resepsi -->
+            <div
+              class="glass rounded-3xl p-8 md:p-10 relative overflow-hidden group hover:border-gold-400/20 transition-all duration-500 reveal-right"
+              data-reveal
+            >
+              <div
+                class="absolute top-0 right-0 w-32 h-32 bg-gold-500/5 rounded-full blur-3xl group-hover:bg-gold-500/10 transition-all duration-500"
+              ></div>
+
+              <!-- Icon -->
+              <div
+                class="w-14 h-14 rounded-2xl bg-gold-400/10 flex items-center justify-center mb-6"
+              >
+                <svg
+                  class="w-7 h-7 text-gold-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0A1.5 1.5 0 003 15.546V12a9 9 0 0118 0v3.546z"
+                  />
+                </svg>
+              </div>
+
+              <h3 class="font-serif text-2xl text-gold-gradient mb-4">
+                Resepsi
+              </h3>
+
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-gold-400/60 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  <p class="font-sans text-white/60 text-sm">
+                    Sabtu, 15 Maret 2025
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <svg
+                    class="w-5 h-5 text-gold-400/60 flex-shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <p class="font-sans text-white/60 text-sm">
+                    11:00 — 14:00 WIB
+                  </p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg
+                    class="w-5 h-5 text-gold-400/60 flex-shrink-0 mt-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  <p class="font-sans text-white/60 text-sm">
+                    Grand Ballroom Hotel Aston<br /><span
+                      class="text-white/30 text-xs"
+                      >Jl. Ahmad Yani No. 1, Bekasi</span
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="https://maps.google.com/?q=Hotel+Aston+Bekasi"
+                target="_blank"
+                class="btn-ripple inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full text-sm font-medium text-dark-bg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 transition-all duration-300 cursor-pointer"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                </svg>
+                Lihat di Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             GALLERY — HORIZONTAL SCROLL
+             ======================================== -->
+      <section class="relative py-24 md:py-32 overflow-hidden">
+        <div class="px-4 mb-12">
+          <div class="text-center">
+            <p
+              class="font-sans text-gold-400/60 text-xs tracking-[0.4em] uppercase mb-4 reveal"
+              data-reveal
+            >
+              Gallery
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white reveal"
+              data-reveal
+            >
+              <span class="text-gold-gradient">Momen Berharga</span>
+            </h2>
+            <div class="section-divider mt-6 reveal" data-reveal></div>
+          </div>
+        </div>
+
+        <!-- Horizontal Scroll Gallery -->
+        <div id="gallery-scroll" class="gallery-scroll px-4">
+          <div class="gallery-item reveal-scale" data-reveal>
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80"
+              alt="Gallery 1"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+            ></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="font-serif text-white text-lg">Pre-Wedding</p>
+            </div>
+          </div>
+          <div
+            class="gallery-item reveal-scale"
+            data-reveal
+            style="transition-delay: 0.1s"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"
+              alt="Gallery 2"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+            ></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="font-serif text-white text-lg">Our Moment</p>
+            </div>
+          </div>
+          <div
+            class="gallery-item reveal-scale"
+            data-reveal
+            style="transition-delay: 0.2s"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80"
+              alt="Gallery 3"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+            ></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="font-serif text-white text-lg">Engagement</p>
+            </div>
+          </div>
+          <div
+            class="gallery-item reveal-scale"
+            data-reveal
+            style="transition-delay: 0.3s"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80"
+              alt="Gallery 4"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+            ></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="font-serif text-white text-lg">Together</p>
+            </div>
+          </div>
+          <div
+            class="gallery-item reveal-scale"
+            data-reveal
+            style="transition-delay: 0.4s"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80"
+              alt="Gallery 5"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+            ></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="font-serif text-white text-lg">Love Story</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="text-center mt-4">
+          <p
+            class="font-sans text-white/30 text-xs tracking-wider flex items-center justify-center gap-2"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M7 16l-4-4m0 0l4-4m-4 4h18"
+              />
+            </svg>
+            Geser untuk melihat lebih banyak
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================
+             GOOGLE MAPS
+             ======================================== -->
+      <section class="relative py-24 md:py-32 px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <p
+              class="font-sans text-gold-400/60 text-xs tracking-[0.4em] uppercase mb-4 reveal"
+              data-reveal
+            >
+              Lokasi
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white reveal"
+              data-reveal
+            >
+              <span class="text-gold-gradient">Peta Lokasi</span>
+            </h2>
+            <div class="section-divider mt-6 reveal" data-reveal></div>
+          </div>
+
+          <div class="reveal-scale" data-reveal>
+            <div
+              class="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/30 border border-white/5"
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.98945631476882!3d-6.234949995493371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e0b0c5b0b1%3A0x2c0b0b0b0b0b0b0b!2sGrand+Aston+Bekasi!5e0!3m2!1sid!2sid!4v1234567890"
+                width="100%"
+                height="400"
+                style="
+                  border: 0;
+                  filter: grayscale(0.8) contrast(1.1) brightness(0.7);
+                "
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="dark:grayscale dark:contrast-110 dark:brightness-75"
+              ></iframe>
+
+              <div
+                class="absolute bottom-4 left-4 right-4 flex justify-between items-end"
+              >
+                <div class="glass rounded-xl px-4 py-3">
+                  <p class="font-sans text-white/60 text-xs">
+                    Grand Ballroom Hotel Aston
+                  </p>
+                  <p class="font-sans text-white/30 text-[10px]">
+                    Jl. Ahmad Yani No. 1, Bekasi
+                  </p>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=Hotel+Aston+Bekasi"
+                  target="_blank"
+                  class="btn-ripple px-5 py-3 rounded-xl text-sm font-medium text-dark-bg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 transition-all duration-300 flex items-center gap-2 cursor-pointer"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
+                  Buka Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             VIRTUAL ENVELOPE / AMPLOP DIGITAL
+             ======================================== -->
+      <section class="relative py-24 md:py-32 px-4 overflow-hidden">
+        <div
+          class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold-500/5 rounded-full blur-3xl pointer-events-none"
+        ></div>
+
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="text-center mb-12">
+            <p
+              class="font-sans text-gold-400/60 text-xs tracking-[0.4em] uppercase mb-4 reveal"
+              data-reveal
+            >
+              Gift
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white reveal"
+              data-reveal
+            >
+              <span class="text-gold-gradient">Amplop Digital</span>
+            </h2>
+            <div class="section-divider mt-6 reveal" data-reveal></div>
+            <p class="font-sans text-white/40 text-sm mt-4 reveal" data-reveal>
+              Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
+              Namun jika Anda ingin memberikan tanda kasih, kami menyediakan
+              amplop digital.
+            </p>
+          </div>
+
+          <!-- Envelope -->
+          <div
+            class="envelope-container flex justify-center mb-12 reveal-scale"
+            data-reveal
+            onclick="openEnvelope()"
+          >
+            <div id="envelope" class="envelope">
+              <div class="envelope-body">
+                <div class="envelope-flap"></div>
+                <div class="envelope-letter">
+                  <div class="text-center">
+                    <p class="font-serif text-dark-bg text-sm font-semibold">
+                      With Love
+                    </p>
+                    <p class="font-sans text-dark-bg/50 text-xs">
+                      Ardi & Putri
+                    </p>
+                  </div>
+                </div>
+                <div class="envelope-seal">
+                  <svg
+                    class="w-5 h-5 text-dark-bg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bank Details (Hidden until envelope opened) -->
+          <div id="envelope-content" class="hidden">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <!-- Bank 1 -->
+              <div
+                class="glass rounded-2xl p-6 text-center hover:border-gold-400/20 transition-all duration-300 group"
+              >
+                <p class="font-sans text-gold-400 text-sm tracking-wider mb-3">
+                  Bank BCA
+                </p>
+                <p
+                  class="font-mono text-white text-xl font-semibold mb-1 tracking-wider"
+                >
+                  1234567890
+                </p>
+                <p class="font-sans text-white/40 text-sm">a.n. Ardi Pratama</p>
+                <button
+                  onclick="copyToClipboard('1234567890')"
+                  class="btn-ripple mt-4 px-4 py-2 rounded-full text-xs font-medium text-gold-400 border border-gold-400/30 hover:bg-gold-400/10 transition-all duration-300 cursor-pointer"
+                >
+                  Salin No. Rekening
+                </button>
+              </div>
+
+              <!-- Bank 2 -->
+              <div
+                class="glass rounded-2xl p-6 text-center hover:border-gold-400/20 transition-all duration-300 group"
+              >
+                <p class="font-sans text-gold-400 text-sm tracking-wider mb-3">
+                  Bank Mandiri
+                </p>
+                <p
+                  class="font-mono text-white text-xl font-semibold mb-1 tracking-wider"
+                >
+                  0987654321
+                </p>
+                <p class="font-sans text-white/40 text-sm">a.n. Putri Amelia</p>
+                <button
+                  onclick="copyToClipboard('0987654321')"
+                  class="btn-ripple mt-4 px-4 py-2 rounded-full text-xs font-medium text-gold-400 border border-gold-400/30 hover:bg-gold-400/10 transition-all duration-300 cursor-pointer"
+                >
+                  Salin No. Rekening
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             RSVP / BUKU TAMU
+             ======================================== -->
+      <section id="rsvp" class="relative py-24 md:py-32 px-4">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-12">
+            <p
+              class="font-sans text-gold-400/60 text-xs tracking-[0.4em] uppercase mb-4 reveal"
+              data-reveal
+            >
+              RSVP
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl text-white reveal"
+              data-reveal
+            >
+              <span class="text-gold-gradient">Konfirmasi Kehadiran</span>
+            </h2>
+            <div class="section-divider mt-6 reveal" data-reveal></div>
+          </div>
+
+          <!-- RSVP Form -->
+          <div class="glass rounded-3xl p-6 md:p-10 reveal" data-reveal>
+            <form id="rsvp-form" onsubmit="submitRSVP(event)">
+              <!-- Nama -->
+              <div class="mb-6">
+                <label
+                  class="block font-sans text-white/60 text-sm mb-2 tracking-wider"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  id="rsvp-name"
+                  class="input-premium"
+                  placeholder="Masukkan nama Anda"
+                  required
+                />
+                <p
+                  id="rsvp-name-error"
+                  class="text-red-400 text-xs mt-1 hidden"
+                >
+                  Nama wajib diisi
+                </p>
+              </div>
+
+              <!-- Jumlah Tamu -->
+              <div class="mb-6">
+                <label
+                  class="block font-sans text-white/60 text-sm mb-2 tracking-wider"
+                  >Jumlah Tamu</label
+                >
+                <select id="rsvp-guests" class="input-premium cursor-pointer">
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                  <option value="3">3 Orang</option>
+                  <option value="4">4 Orang</option>
+                </select>
+              </div>
+
+              <!-- Kehadiran -->
+              <div class="mb-6">
+                <label class="block font-sans text-white/60 text-sm mb-3 tracking-wider">Konfirmasi Kehadiran</label>
+                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <input
+                      type="radio"
+                      name="attendance"
+                      id="attend-yes"
+                      value="hadir"
+                      class="radio-custom"
+                      checked
+                    />
+                    <label for="attend-yes" class="radio-label">
+                      <span class="radio-dot"></span>
+                      <span class="font-sans text-sm text-white/70">Hadir</span>
+                    </label>
+                  </div>
+                  <div>
+                    <input
+                      type="radio"
+                      name="attendance"
+                      id="attend-no"
+                      value="tidak"
+                      class="radio-custom"
+                    />
+                    <label for="attend-no" class="radio-label">
+                      <span class="radio-dot"></span>
+                      <span class="font-sans text-sm text-white/70"
+                        >Tidak</span
+                      >
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ucapan -->
+              <div class="mb-8">
+                <label
+                  class="block font-sans text-white/60 text-sm mb-2 tracking-wider"
+                  >Ucapan & Doa</label
+                >
+                <textarea
+                  id="rsvp-message"
+                  rows="4"
+                  class="input-premium resize-none"
+                  placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."
+                  required
+                ></textarea>
+                <p
+                  id="rsvp-message-error"
+                  class="text-red-400 text-xs mt-1 hidden"
+                >
+                  Ucapan wajib diisi
+                </p>
+              </div>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="btn-ripple w-full py-4 rounded-2xl text-sm font-semibold tracking-wider uppercase text-dark-bg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 transition-all duration-300 cursor-pointer"
+              >
+                Kirim Konfirmasi
+              </button>
+            </form>
+          </div>
+
+          <!-- Guest Messages -->
+          <div id="guest-messages" class="mt-12 space-y-4">
+            <!-- Messages will be injected here by JS -->
+          </div>
+
+          <!-- Message Count -->
+          <div class="text-center mt-8">
+            <p id="message-count" class="font-sans text-white/30 text-sm"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+             FOOTER / CLOSING
+             ======================================== -->
+      <footer class="relative py-24 md:py-32 px-4 text-center">
+        <div class="max-w-2xl mx-auto">
+          <div class="ornament mx-auto mb-8 reveal" data-reveal></div>
+
+          <p
+            class="font-display text-gold-400/60 text-2xl md:text-3xl italic mb-4 reveal"
+            data-reveal
+          >
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan
+            untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu
+            cenderung dan merasa tenteram kepadanya."
+          </p>
+          <p class="font-sans text-white/30 text-sm mb-8 reveal" data-reveal>
+            — QS. Ar-Rum: 21
+          </p>
+
+          <div class="section-divider mb-8 reveal" data-reveal></div>
+
+          <h2
+            class="font-serif text-4xl md:text-6xl text-white mb-4 reveal"
+            data-reveal
+          >
+            <span class="text-gold-gradient">Ardi & Putri</span>
+          </h2>
+          <p
+            class="font-sans text-white/40 text-sm tracking-wider reveal"
+            data-reveal
+          >
+            Terima kasih atas doa dan restu Anda
+          </p>
+
+          <div class="mt-12 flex justify-center gap-4 reveal" data-reveal>
+            <div
+              class="w-10 h-10 rounded-full glass flex items-center justify-center cursor-pointer hover:border-gold-400/30 transition-all duration-300"
+            >
+              <svg
+                class="w-4 h-4 text-gold-400"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <p class="font-sans text-white/15 text-xs mt-12 reveal" data-reveal>
+            Made with ♥ — Wedding Invitation Premium
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ============================================
+         BACKGROUND AUDIO
+         ============================================ -->
+    <audio id="bg-music" loop preload="auto">
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+      (function () {
+        "use strict";
+
+        // ========================================
+        // CONFIGURATION
+        // ========================================
+        const CONFIG = {
+          weddingDate: new Date("2025-03-15T08:00:00"),
+          defaultGuestName: "Bapak/Ibu/Saudara/i",
+          particleCount: 50,
+          musicVolume: 0.3,
+          scrollVelocityThreshold: { high: 15, medium: 8 },
+        };
+
+        // ========================================
+        // DOM REFERENCES
+        // ========================================
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+
+        const loadingScreen = $("#loading-screen");
+        const gateOverlay = $("#gate-overlay");
+        const mainContent = $("#main-content");
+        const guestNameEl = $("#guest-name");
+        const countdownEl = {
+          days: $("#countdown-days"),
+          hours: $("#countdown-hours"),
+          minutes: $("#countdown-minutes"),
+          seconds: $("#countdown-seconds"),
+        };
+        const musicControl = $("#music-control");
+        const musicBars = $("#music-bars");
+        const bgMusic = $("#bg-music");
+        const themeToggle = $("#theme-toggle");
+        const themeIconPath = $("#theme-icon-path");
+        const toast = $("#toast");
+        const customCursor = $("#custom-cursor");
+        const customCursorDot = $("#custom-cursor-dot");
+        const particlesCanvas = $("#particles-canvas");
+        const velocityIndicator = $("#velocity-indicator");
+        const envelope = $("#envelope");
+        const envelopeContent = $("#envelope-content");
+
+        // ========================================
+        // SOUND EFFECTS (Web Audio API)
+        // ========================================
+        let audioCtx = null;
+
+        function initAudioContext() {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+        }
+
+        function playClickSound() {
+          try {
+            initAudioContext();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(
+              400,
+              audioCtx.currentTime + 0.1,
+            );
+            gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(
+              0.001,
+              audioCtx.currentTime + 0.1,
+            );
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + 0.1);
+          } catch (e) {
+            /* silent fail */
+          }
+        }
+
+        function playSuccessSound() {
+          try {
+            initAudioContext();
+            [523.25, 659.25, 783.99].forEach((freq, i) => {
+              const oscillator = audioCtx.createOscillator();
+              const gainNode = audioCtx.createGain();
+              oscillator.connect(gainNode);
+              gainNode.connect(audioCtx.destination);
+              oscillator.frequency.setValueAtTime(
+                freq,
+                audioCtx.currentTime + i * 0.15,
+              );
+              oscillator.type = "sine";
+              gainNode.gain.setValueAtTime(
+                0.05,
+                audioCtx.currentTime + i * 0.15,
+              );
+              gainNode.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioCtx.currentTime + i * 0.15 + 0.3,
+              );
+              oscillator.start(audioCtx.currentTime + i * 0.15);
+              oscillator.stop(audioCtx.currentTime + i * 0.15 + 0.3);
+            });
+          } catch (e) {
+            /* silent fail */
+          }
+        }
+
+        // Add click sound to all buttons
+        document.addEventListener("click", (e) => {
+          if (e.target.closest("button, .cursor-pointer, a")) {
+            playClickSound();
+          }
+        });
+
+        // ========================================
+        // URL PARAMETER — Guest Name
+        // ========================================
+        function getGuestNameFromURL() {
+          const params = new URLSearchParams(window.location.search);
+          return params.get("to") || null;
+        }
+
+        function typewriterEffect(element, text, speed = 80) {
+          element.textContent = "";
+          let i = 0;
+          function type() {
+            if (i < text.length) {
+              element.textContent += text.charAt(i);
+              i++;
+              setTimeout(type, speed);
+            }
+          }
+          type();
+        }
+
+        // ========================================
+        // LOADING SCREEN
+        // ========================================
+        function hideLoadingScreen() {
+          loadingScreen.classList.add("hidden");
+          setTimeout(() => {
+            loadingScreen.style.display = "none";
+            initGateAnimation();
+          }, 800);
+        }
+
+        // ========================================
+        // GATE ANIMATION
+        // ========================================
+        function initGateAnimation() {
+          const gateContent = gateOverlay.querySelector(".gate-content");
+          gateOverlay.addEventListener("click", () => {
+            playClickSound();
+            gateOverlay.classList.add("gate-opened");
+            setTimeout(() => {
+              gateOverlay.style.display = "none";
+              mainContent.style.opacity = "1";
+              initAllFeatures();
+            }, 1600);
+          });
+        }
+
+        // ========================================
+        // COUNTDOWN TIMER
+        // ========================================
+        function updateCountdown() {
+          const now = new Date();
+          const diff = CONFIG.weddingDate - now;
+
+          if (diff <= 0) {
+            Object.values(countdownEl).forEach((el) => (el.textContent = "00"));
+            return;
+          }
+
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+          countdownEl.days.textContent = String(days).padStart(2, "0");
+          countdownEl.hours.textContent = String(hours).padStart(2, "0");
+          countdownEl.minutes.textContent = String(minutes).padStart(2, "0");
+          countdownEl.seconds.textContent = String(seconds).padStart(2, "0");
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ========================================
+        // MUSIC CONTROL
+        // ========================================
+        let isMusicPlaying = false;
+
+        window.toggleMusic = function () {
+          initAudioContext();
+          if (isMusicPlaying) {
+            bgMusic.pause();
+            musicBars.parentElement.classList.remove("music-playing");
+            musicBars
+              .querySelectorAll(".music-bar")
+              .forEach((bar) => (bar.style.height = "4px"));
+          } else {
+            bgMusic.volume = CONFIG.musicVolume;
+            bgMusic.play().catch(() => {});
+            musicBars.parentElement.classList.add("music-playing");
+            musicBars.querySelectorAll(".music-bar").forEach((bar, i) => {
+              bar.style.height = 4 + Math.random() * 16 + "px";
+            });
+          }
+          isMusicPlaying = !isMusicPlaying;
+          playClickSound();
+        };
+
+        // ========================================
+        // THEME TOGGLE (Dark / Light)
+        // ========================================
+        let isDark = true;
+
+        window.toggleTheme = function () {
+          isDark = !isDark;
+          document.documentElement.classList.toggle("dark", isDark);
+          document.body.classList.toggle("bg-cream", !isDark);
+          document.body.classList.toggle("text-gray-900", !isDark);
+          document.body.classList.toggle("dark:bg-dark-bg", isDark);
+          document.body.classList.toggle("dark:text-white", isDark);
+
+          // Update icon
+           if (isDark) {
+        themeIconPath.setAttribute('d', 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z');
+    } else {
+        themeIconPath.setAttribute('d', 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z');
+    }
+
+          playClickSound();
+        };
+
+        // ========================================
+        // SCROLL REVEAL (Intersection Observer + Velocity)
+        // ========================================
+        let scrollVelocity = 0;
+        let lastScrollY = 0;
+        let lastScrollTime = Date.now();
+
+        function calculateVelocity() {
+          const now = Date.now();
+          const delta = Date.now() - lastScrollTime;
+          if (delta > 0) {
+            scrollVelocity =
+              (Math.abs(window.scrollY - lastScrollY) / delta) * 16;
+          }
+          lastScrollY = window.scrollY;
+          lastScrollTime = now;
+        }
+
+        window.addEventListener("scroll", calculateVelocity, { passive: true });
+
+        // Update velocity indicator
+        setInterval(() => {
+          if (velocityIndicator) {
+            velocityIndicator.textContent = `Velocity: ${scrollVelocity.toFixed(1)}`;
+          }
+        }, 100);
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target;
+                // Apply velocity-based class
+                el.classList.remove("velocity-high", "velocity-medium");
+                if (scrollVelocity > CONFIG.scrollVelocityThreshold.high) {
+                  el.classList.add("velocity-high");
+                } else if (
+                  scrollVelocity > CONFIG.scrollVelocityThreshold.medium
+                ) {
+                  el.classList.add("velocity-medium");
+                }
+                el.classList.add("active");
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          },
+        );
+
+        function initScrollReveal() {
+          $$("[data-reveal]").forEach((el) => revealObserver.observe(el));
+        }
+
+        // ========================================
+        // PARALLAX EFFECT
+        // ========================================
+        function initParallax() {
+          const parallaxElements = $$(".parallax-bg");
+
+          window.addEventListener(
+            "scroll",
+            () => {
+              const scrollY = window.scrollY;
+              parallaxElements.forEach((el) => {
+                const speed = 0.3;
+                el.style.transform = `translateY(${scrollY * speed}px)`;
+              });
+            },
+            { passive: true },
+          );
+        }
+
+        // ========================================
+        // PARTICLES / SPARKLES
+        // ========================================
+        function initParticles() {
+          const ctx = particlesCanvas.getContext("2d");
+          let particles = [];
+
+          function resize() {
+            particlesCanvas.width = window.innerWidth;
+            particlesCanvas.height = window.innerHeight;
+          }
+
+          resize();
+          window.addEventListener("resize", resize);
+
+          class Particle {
+            constructor() {
+              this.reset();
+            }
+
+            reset() {
+              this.x = Math.random() * particlesCanvas.width;
+              this.y = Math.random() * particlesCanvas.height;
+              this.size = Math.random() * 2 + 0.5;
+              this.speedX = (Math.random() - 0.5) * 0.3;
+              this.speedY = (Math.random() - 0.5) * 0.3;
+              this.opacity = Math.random() * 0.5 + 0.1;
+              this.fadeSpeed = Math.random() * 0.005 + 0.002;
+              this.growing = Math.random() > 0.5;
+            }
+
+            update() {
+              this.x += this.speedX;
+              this.y += this.speedY;
+
+              if (this.growing) {
+                this.opacity += this.fadeSpeed;
+                if (this.opacity >= 0.6) this.growing = false;
+              } else {
+                this.opacity -= this.fadeSpeed;
+                if (this.opacity <= 0) this.reset();
+              }
+
+              if (
+                this.x < 0 ||
+                this.x > particlesCanvas.width ||
+                this.y < 0 ||
+                this.y > particlesCanvas.height
+              ) {
+                this.reset();
+              }
+            }
+
+            draw() {
+              ctx.beginPath();
+              ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(201, 168, 76, ${this.opacity})`;
+              ctx.fill();
+            }
+          }
+
+          for (let i = 0; i < CONFIG.particleCount; i++) {
+            particles.push(new Particle());
+          }
+
+          function animate() {
+            ctx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+            particles.forEach((p) => {
+              p.update();
+              p.draw();
+            });
+            requestAnimationFrame(animate);
+          }
+
+          animate();
+        }
+
+        // ========================================
+        // CUSTOM CURSOR
+        // ========================================
+        function initCustomCursor() {
+          if (window.innerWidth <= 768) return;
+
+          let mouseX = 0,
+            mouseY = 0;
+          let cursorX = 0,
+            cursorY = 0;
+
+          document.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            customCursorDot.style.left = mouseX + "px";
+            customCursorDot.style.top = mouseY + "px";
+          });
+
+          function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            customCursor.style.left = cursorX + "px";
+            customCursor.style.top = cursorY + "px";
+            requestAnimationFrame(animateCursor);
+          }
+
+          animateCursor();
+
+          // Hover effect on interactive elements
+          const hoverTargets =
+            "a, button, .cursor-pointer, input, textarea, select, .gallery-item";
+          document.addEventListener("mouseover", (e) => {
+            if (e.target.closest(hoverTargets)) {
+              customCursor.classList.add("hover");
+            }
+          });
+
+          document.addEventListener("mouseout", (e) => {
+            if (e.target.closest(hoverTargets)) {
+              customCursor.classList.remove("hover");
+            }
+          });
+        }
+
+        // ========================================
+        // RIPPLE BUTTON EFFECT
+        // ========================================
+        function initRippleEffect() {
+          $$(".btn-ripple").forEach((btn) => {
+            btn.addEventListener("click", function (e) {
+              const rect = this.getBoundingClientRect();
+              const ripple = document.createElement("span");
+              ripple.classList.add("ripple-effect");
+              const size = Math.max(rect.width, rect.height);
+              ripple.style.width = ripple.style.height = size + "px";
+              ripple.style.left = e.clientX - rect.left - size / 2 + "px";
+              ripple.style.top = e.clientY - rect.top - size / 2 + "px";
+              this.appendChild(ripple);
+              setTimeout(() => ripple.remove(), 600);
+            });
+          });
+        }
+
+        // ========================================
+        // TOAST NOTIFICATION
+        // ========================================
+        function showToast(message, type = "success") {
+          toast.textContent = message;
+          toast.className = `toast toast-${type} show`;
+          setTimeout(() => {
+            toast.classList.remove("show");
+          }, 3000);
+        }
+
+        // ========================================
+        // ENVELOPE ANIMATION
+        // ========================================
+        window.openEnvelope = function () {
+          envelope.classList.toggle("opened");
+          const isOpened = envelope.classList.contains("opened");
+          if (isOpened) {
+            setTimeout(() => {
+              envelopeContent.classList.remove("hidden");
+              envelopeContent.style.animation = "fadeInUp 0.8s ease forwards";
+            }, 800);
+          } else {
+            envelopeContent.classList.add("hidden");
+          }
+          playClickSound();
+        };
+
+        // ========================================
+        // COPY TO CLIPBOARD
+        // ========================================
+        window.copyToClipboard = function (text) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => {
+              showToast("No. rekening berhasil disalin! ✓", "success");
+              playSuccessSound();
+            })
+            .catch(() => {
+              showToast("Gagal menyalin. Silakan copy manual.", "error");
+            });
+        };
+
+        // ========================================
+        // RSVP FORM — localStorage
+        // ========================================
+        const STORAGE_KEY = "wedding_rsvp_data";
+
+        function getRSVPData() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+          } catch {
+            return [];
+          }
+        }
+
+        function saveRSVPData(data) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function renderGuestMessages() {
+          const container = $("#guest-messages");
+          const data = getRSVPData();
+          const countEl = $("#message-count");
+
+          if (data.length === 0) {
+            container.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="font-sans text-white/20 text-sm">Belum ada ucapan. Jadilah yang pertama!</p>
+                    </div>
+                `;
+            countEl.textContent = "";
+            return;
+          }
+
+          container.innerHTML = data
+            .map(
+              (item, index) => `
+                <div class="guest-card glass rounded-2xl p-6 hover:border-gold-400/10 transition-all duration-300" style="animation-delay: ${index * 0.1}s">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400/20 to-gold-600/10 flex items-center justify-center text-gold-400 font-serif text-lg">
+                                ${item.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                                <p class="font-sans text-white text-sm font-medium">${escapeHtml(item.name)}</p>
+                                <p class="font-sans text-white/30 text-xs">${item.guests} orang • ${item.attendance === "hadir" ? "✓ Hadir" : "✗ Tidak Hadir"}</p>
+                            </div>
+                        </div>
+                        <span class="font-sans text-white/20 text-xs">${formatDate(item.timestamp)}</span>
+                    </div>
+                    <p class="font-sans text-white/50 text-sm leading-relaxed">${escapeHtml(item.message)}</p>
+                </div>
+            `,
+            )
+            .join("");
+
+          countEl.textContent = `${data.length} ucapan & doa`;
+        }
+
+        function escapeHtml(text) {
+          const div = document.createElement("div");
+          div.textContent = text;
+          return div.innerHTML;
+        }
+
+        function formatDate(timestamp) {
+          const date = new Date(timestamp);
+          const options = {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          };
+          return date.toLocaleDateString("id-ID", options);
+        }
+
+        window.submitRSVP = function (e) {
+          e.preventDefault();
+
+          const name = $("#rsvp-name").value.trim();
+          const guests = $("#rsvp-guests").value;
+          const attendance = document.querySelector(
+            'input[name="attendance"]:checked',
+          ).value;
+          const message = $("#rsvp-message").value.trim();
+
+          // Validation
+          let isValid = true;
+
+          if (!name) {
+            $("#rsvp-name-error").classList.remove("hidden");
+            $("#rsvp-name").style.borderColor = "rgba(239, 68, 68, 0.5)";
+            isValid = false;
+          } else {
+            $("#rsvp-name-error").classList.add("hidden");
+            $("#rsvp-name").style.borderColor = "";
+          }
+
+          if (!message) {
+            $("#rsvp-message-error").classList.remove("hidden");
+            $("#rsvp-message").style.borderColor = "rgba(239, 68, 68, 0.5)";
+            isValid = false;
+          } else {
+            $("#rsvp-message-error").classList.add("hidden");
+            $("#rsvp-message").style.borderColor = "";
+          }
+
+          if (!isValid) {
+            showToast("Mohon lengkapi semua field yang wajib diisi", "error");
+            return;
+          }
+
+          // Save data
+          const data = getRSVPData();
+          data.unshift({
+            name,
+            guests,
+            attendance,
+            message,
+            timestamp: Date.now(),
+          });
+          saveRSVPData(data);
+
+          // Reset form
+          $("#rsvp-form").reset();
+          document.getElementById("attend-yes").checked = true;
+
+          // Re-render
+          renderGuestMessages();
+
+          // Show success
+          showToast(
+            "Terima kasih! Konfirmasi Anda berhasil dikirim ✓",
+            "success",
+          );
+          playSuccessSound();
+
+          // Scroll to messages
+          setTimeout(() => {
+            $("#guest-messages").scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }, 500);
+        };
+
+        // ========================================
+        // SMOOTH SCROLL TO SECTION
+        // ========================================
+        window.scrollToSection = function (sectionId) {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
+
+        // ========================================
+        // INITIALIZE ALL FEATURES
+        // ========================================
+        function initAllFeatures() {
+          // Guest name from URL
+          const guestName = getGuestNameFromURL();
+          const displayName = guestName || CONFIG.defaultGuestName;
+          typewriterEffect(guestNameEl, displayName, 100);
+
+          // Init features
+          initScrollReveal();
+          initParallax();
+          initParticles();
+          initCustomCursor();
+          initRippleEffect();
+          renderGuestMessages();
+
+          // Auto-play music on first interaction
+          document.addEventListener(
+            "click",
+            function autoPlay() {
+              if (!isMusicPlaying) {
+                toggleMusic();
+              }
+              document.removeEventListener("click", autoPlay);
+            },
+            { once: true },
+          );
+        }
+
+        // ========================================
+        // PAGE LOAD
+        // ========================================
+        window.addEventListener("load", () => {
+          setTimeout(hideLoadingScreen, 1500);
+        });
+
+        // ========================================
+        // KEYBOARD SHORTCUTS
+        // ========================================
+        document.addEventListener("keydown", (e) => {
+          // M = Toggle Music
+          if (e.key === "m" || e.key === "M") {
+            toggleMusic();
+          }
+          // T = Toggle Theme
+          if (e.key === "t" || e.key === "T") {
+            toggleTheme();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
